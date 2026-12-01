@@ -1,34 +1,74 @@
-//Fundamentals of singlyy LL
+// //Fundamentals of singlyy LL
 
-// // A Singly Linked List is a linear data structure in which elements are stored in separate nodes, and each node contains:
-// // 1. Data: Stores the value.
-// // // 2. Next: Stores the address of the next node.
+// // // A Singly Linked List is a linear data structure in which elements are stored in separate nodes, and each node contains:
+// // // 1. Data: Stores the value.
+// // // // 2. Next: Stores the address of the next node.
 
-// // Unlike arrays, linked list nodes are not stored in contiguous memory locations. Instead, every node points to the next node, forming a chain-like structure.
-// // Example:
-// // 10 → 20 → 30 → 40 → NULL
-// // Here, 10 is the head node and NULL indicates the end of the linked list.
+// // // Unlike arrays, linked list nodes are not stored in contiguous memory locations. Instead, every node points to the next node, forming a chain-like structure.
+// // // Example:
+// // // 10 → 20 → 30 → 40 → NULL
+// // // Here, 10 is the head node and NULL indicates the end of the linked list.
 
-// //1. Traversal in a Singly Linked List
-// // Algorithm
-// // Check whether the linked list is empty. If the head is NULL, there are no nodes available to traverse.
+// // //1. Traversal in a Singly Linked List
+// // // Algorithm
+// // // Check whether the linked list is empty. If the head is NULL, there are no nodes available to traverse.
 
-// // Create a temporary pointer and initialize it with the head node because traversal always begins from the first node.
+// // // Create a temporary pointer and initialize it with the head node because traversal always begins from the first node.
 
-// // Visit the current node and process its value according to the problem requirement.
+// // // Visit the current node and process its value according to the problem requirement.
 
-// // Move the temporary pointer to the next node so that traversal can continue further in the list.
+// // // Move the temporary pointer to the next node so that traversal can continue further in the list.
 
-// // Repeat the visiting and moving process until the temporary pointer becomes NULL.
+// // // Repeat the visiting and moving process until the temporary pointer becomes NULL.
 
-// // Once NULL is reached, it indicates that every node has been visited exactly once and traversal is complete.
+// // // Once NULL is reached, it indicates that every node has been visited exactly once and traversal is complete.
 
-// // Time Complexity: O(N) because every node in the linked list is visited exactly one time.
+// // // Time Complexity: O(N) because every node in the linked list is visited exactly one time.
 
-// // Space Complexity: O(1) because only a single temporary pointer is used regardless of the list size.
+// // // Space Complexity: O(1) because only a single temporary pointer is used regardless of the list size.
 
-// //code:
-// // /Node* ka matlab hai pointer jo kisi Node ka address store karega.
+// // //code:
+// // // /Node* ka matlab hai pointer jo kisi Node ka address store karega.
+// // #include<bits/stdc++.h>
+// // using namespace std;
+// // class Node{
+// //     public:
+// //     int data;
+// //     Node* next;
+// //     // Constructor
+// //     Node(int val){
+// //         data=val;
+// //         next=NULL;
+// //     }
+// // };
+
+// // void Traversal(Node* head){//Node* head: First node ka address receive karega.
+// // //Hum ek temporary pointer bana rahe hain.
+// // //Taaki hum linked list ko traverse kar sakein without changing original head.
+// //     Node* temp=head;
+// //     while(temp!=NULL){
+// //         cout<<temp->data<<" ";
+// //         temp=temp->next;
+// //     }
+    
+// // }
+// // int main(){
+// //     //new dynamically memory allocate karta hai aur node ka address return karta hai.
+// //     Node*head=new Node(10);
+// //     Node* second=new Node(20);
+// //     Node*third=new Node(30);
+// //     Node*fourth=new Node(40);
+    
+// //     head->next=second;
+// //     second->next=third;
+// //     third->next=fourth;
+// //     cout << "Linked List: ";
+// //     Traversal(head);
+    
+// // }
+
+
+// //2.insert at head
 // #include<bits/stdc++.h>
 // using namespace std;
 // class Node{
@@ -41,7 +81,12 @@
 //         next=NULL;
 //     }
 // };
-
+// Node* InsertAtHead(Node*head,int val){
+//     Node* newnode=new Node(val);
+//     newnode->next=head;
+//     head=newnode;
+//     return head;//We return the address of the new first node to the calling function.
+// }
 // void Traversal(Node* head){//Node* head: First node ka address receive karega.
 // //Hum ek temporary pointer bana rahe hain.
 // //Taaki hum linked list ko traverse kar sakein without changing original head.
@@ -52,6 +97,7 @@
 //     }
     
 // }
+
 // int main(){
 //     //new dynamically memory allocate karta hai aur node ka address return karta hai.
 //     Node*head=new Node(10);
@@ -62,7 +108,16 @@
 //     head->next=second;
 //     second->next=third;
 //     third->next=fourth;
-//     cout << "Linked List: ";
+//     cout << "Before insertion Linked List: ";
 //     Traversal(head);
     
+//     head=InsertAtHead(head,5);
+//      cout << "\nAfter insertion Linked List: ";
+//      Traversal(head);
 // }
+// //Insertion at Head in Singly Linked List, complexity is: time complexity: o(1) and Auxiliary Space: O(1)
+// //Because we perform only three operations:
+// // 1. Create a new node.
+// // 2. Connect new node to the old head.
+// // 3. Update head.
+// // We don't traverse the linked list.
