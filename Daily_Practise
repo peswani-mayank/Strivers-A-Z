@@ -3606,3 +3606,76 @@ public:
 // //     Traversal(head);
     
 // // }
+
+// //2.insert at head
+//Algorithm
+// Create a new node containing the value X because a separate node is required to store the new element.
+
+// Check whether the linked list is empty. If the head is NULL, the new node automatically becomes the head.
+
+// Connect the new node to the current head node by updating its next pointer.
+
+// Update the head pointer so that it points to the newly created node.
+
+// Ensure that the remaining nodes stay connected through the original head node.
+
+// Return the updated head pointer as the starting point of the modified linked list.
+
+// Time Complexity: O(1) because insertion happens using a constant number of pointer updates.
+
+// Space Complexity: O(1) auxiliary space because no extra data structure is used apart from the new node being inserted.
+
+
+// #include<bits/stdc++.h>
+// using namespace std;
+// class Node{
+//     public:
+//     int data;
+//     Node* next;
+//     // Constructor
+//     Node(int val){
+//         data=val;
+//         next=NULL;
+//     }
+// };
+// Node* InsertAtHead(Node*head,int val){
+//     Node* newnode=new Node(val);
+//     newnode->next=head;
+//     head=newnode;
+//     return head;//We return the address of the new first node to the calling function.
+// }
+// void Traversal(Node* head){//Node* head: First node ka address receive karega.
+// //Hum ek temporary pointer bana rahe hain.
+// //Taaki hum linked list ko traverse kar sakein without changing original head.
+//     Node* temp=head;
+//     while(temp!=NULL){
+//         cout<<temp->data<<" ";
+//         temp=temp->next;
+//     }
+    
+// }
+
+// int main(){
+//     //new dynamically memory allocate karta hai aur node ka address return karta hai.
+//     Node*head=new Node(10);
+//     Node* second=new Node(20);
+//     Node*third=new Node(30);
+//     Node*fourth=new Node(40);
+    
+//     head->next=second;
+//     second->next=third;
+//     third->next=fourth;
+//     cout << "Before insertion Linked List: ";
+//     Traversal(head);
+    
+//     head=InsertAtHead(head,5);
+//      cout << "\nAfter insertion Linked List: ";
+//      Traversal(head);
+// }
+// //Insertion at Head in Singly Linked List, complexity is: time complexity: o(1) and Auxiliary Space: O(1)
+// //Because we perform only three operations:
+// // 1. Create a new node.
+// // 2. Connect new node to the old head.
+// // 3. Update head.
+// // We don't traverse the linked list.
+
