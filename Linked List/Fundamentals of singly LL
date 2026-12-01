@@ -301,5 +301,73 @@
 // Update the previous node's next pointer to the new node and return the head pointer.
 
 // Time Complexity: O(N) because the target value may be present near the end of the linked list.
-
 // Space Complexity: O(1) because only traversal pointers are used.
+
+// #include<bits/stdc++.h>
+// using namespace std;
+// class Node{
+//     public:
+//     int data;
+//     Node* next;
+//     // Constructor
+//     Node(int val){
+//         data=val;
+//         next=NULL;
+//     }
+// };
+
+// Node* InsertBeforeKthValue(Node*head,int x,int val){
+//     Node* newnode=new Node(val);
+//     if(head==NULL){
+//         return head;
+//     }
+//     if(head->data==x){
+//         newnode->next=head;
+//         head=newnode;
+//         return head;
+//     }
+//      Node*temp=head;
+//     if(temp->next == NULL){
+//     delete newnode;
+//     return head;
+// }
+   
+//     while(temp->next!=NULL && temp->next->data!=x){
+//         temp=temp->next;
+//     }
+//     newnode->next=temp->next;
+//     temp->next=newnode;
+//     return head;
+    
+    
+// }
+// void Traversal(Node* head){//Node* head: First node ka address receive karega.
+// //Hum ek temporary pointer bana rahe hain.
+// //Taaki hum linked list ko traverse kar sakein without changing original head.
+//     Node* temp=head;
+//     while(temp!=NULL){
+//         cout<<temp->data<<" ";
+//         temp=temp->next;
+//     }
+    
+// }
+// int main(){
+//     //new dynamically memory allocate karta hai aur node ka address return karta hai.
+//     Node*head=new Node(10);
+//     Node* second=new Node(20);
+//     Node*third=new Node(30);
+//     Node*fourth=new Node(40);
+    
+//     head->next=second;
+//     second->next=third;
+//     third->next=fourth;
+//     cout << "Before Linked List: ";
+//     Traversal(head);
+    
+//     head=InsertBeforeKthValue(head,30,50);
+//     cout << "\nAfter Linked List: ";
+//     Traversal(head);
+    
+    
+// }
+
