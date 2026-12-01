@@ -3679,3 +3679,71 @@ public:
 // // 3. Update head.
 // // We don't traverse the linked list.
 
+//3. Insert at Tail
+// Algorithm
+// Create a new node containing the value X because this node will be attached at the end of the linked list.
+
+// Check whether the list is empty. If the head is NULL, return the newly created node as the head.
+
+// Start a temporary pointer from the head node to locate the current tail node.
+
+// Continue moving forward until a node whose next pointer is NULL is reached.
+
+// Connect the last node to the newly created node by updating its next pointer.
+
+// Return the original head pointer because the starting node of the linked list remains unchanged.
+
+// Time Complexity: O(N) because we may need to traverse the entire linked list to reach the last node.
+
+// Space Complexity: O(1) because only a temporary traversal pointer is used.
+// #include<bits/stdc++.h>
+// using namespace std;
+// class Node{
+//     public:
+//     int data;
+//     Node* next;
+//     // Constructor
+//     Node(int val){
+//         data=val;
+//         next=NULL;
+//     }
+// };
+// Node* InsertAtTail(Node* head,int val){
+//     Node* newnode= new Node(val);
+//     if(head==NULL{
+//         return newnode;
+//     }
+//     Node* temp=head;
+//     while(temp->next!=NULL){
+//         temp=temp->next;
+//     }
+//     temp->next=newnode;
+//     return head;
+// }
+// void Traversal(Node* head){//Node* head: First node ka address receive karega.
+// //Hum ek temporary pointer bana rahe hain.
+// //Taaki hum linked list ko traverse kar sakein without changing original head.
+//     Node* temp=head;
+//     while(temp!=NULL){
+//         cout<<temp->data<<" ";
+//         temp=temp->next;
+//     }
+    
+// }
+// int main(){
+//     //new dynamically memory allocate karta hai aur node ka address return karta hai.
+//     Node*head=new Node(10);
+//     Node* second=new Node(20);
+//     Node*third=new Node(30);
+//     Node*fourth=new Node(40);
+    
+//     head->next=second;
+//     second->next=third;
+//     third->next=fourth;
+//     cout << "Before Linked List: ";
+//     Traversal(head);
+//     head=InsertAtTail(head,50);
+//     cout << "\nAfter Linked List: ";
+//     Traversal(head);
+// }
+
