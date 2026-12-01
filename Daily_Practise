@@ -3537,3 +3537,72 @@ public:
 //     }
 //     return 0;
 // }
+
+// // //Fundamentals of singlyy LL
+
+// // // A Singly Linked List is a linear data structure in which elements are stored in separate nodes, and each node contains:
+// // // 1. Data: Stores the value.
+// // // // 2. Next: Stores the address of the next node.
+
+// // // Unlike arrays, linked list nodes are not stored in contiguous memory locations. Instead, every node points to the next node, forming a chain-like structure.
+// // // Example:
+// // // 10 → 20 → 30 → 40 → NULL
+// // // Here, 10 is the head node and NULL indicates the end of the linked list.
+
+// // //1. Traversal in a Singly Linked List
+// // // Algorithm
+// // // Check whether the linked list is empty. If the head is NULL, there are no nodes available to traverse.
+
+// // // Create a temporary pointer and initialize it with the head node because traversal always begins from the first node.
+
+// // // Visit the current node and process its value according to the problem requirement.
+
+// // // Move the temporary pointer to the next node so that traversal can continue further in the list.
+
+// // // Repeat the visiting and moving process until the temporary pointer becomes NULL.
+
+// // // Once NULL is reached, it indicates that every node has been visited exactly once and traversal is complete.
+
+// // // Time Complexity: O(N) because every node in the linked list is visited exactly one time.
+
+// // // Space Complexity: O(1) because only a single temporary pointer is used regardless of the list size.
+
+// // //code:
+// // // /Node* ka matlab hai pointer jo kisi Node ka address store karega.
+// // #include<bits/stdc++.h>
+// // using namespace std;
+// // class Node{
+// //     public:
+// //     int data;
+// //     Node* next;
+// //     // Constructor
+// //     Node(int val){
+// //         data=val;
+// //         next=NULL;
+// //     }
+// // };
+
+// // void Traversal(Node* head){//Node* head: First node ka address receive karega.
+// // //Hum ek temporary pointer bana rahe hain.
+// // //Taaki hum linked list ko traverse kar sakein without changing original head.
+// //     Node* temp=head;
+// //     while(temp!=NULL){
+// //         cout<<temp->data<<" ";
+// //         temp=temp->next;
+// //     }
+    
+// // }
+// // int main(){
+// //     //new dynamically memory allocate karta hai aur node ka address return karta hai.
+// //     Node*head=new Node(10);
+// //     Node* second=new Node(20);
+// //     Node*third=new Node(30);
+// //     Node*fourth=new Node(40);
+    
+// //     head->next=second;
+// //     second->next=third;
+// //     third->next=fourth;
+// //     cout << "Linked List: ";
+// //     Traversal(head);
+    
+// // }
