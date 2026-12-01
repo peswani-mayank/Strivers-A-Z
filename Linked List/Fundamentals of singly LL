@@ -209,3 +209,97 @@
 //     Traversal(head);
 // }
 
+//4. Insert at Kth Position
+// Algorithm
+// Check whether K equals 1 because insertion at the first position is simply a head insertion operation.
+
+// Create a new node containing the value X that needs to be inserted into the linked list.
+
+// Traverse the linked list until the node just before the Kth position is reached.
+
+// Store the current connection of that node because it must be preserved after insertion.
+
+// Connect the new node to the original Kth node so that the remaining list remains attached.
+
+// Update the previous node's next pointer to the new node and return the head pointer.
+
+// Time Complexity: O(N) because locating the insertion position may require traversing multiple nodes.
+
+// Space Complexity: O(1) because only a few pointers are used during insertion.
+// #include<bits/stdc++.h>
+// using namespace std;
+// class Node{
+//     public:
+//     int data;
+//     Node* next;
+//     // Constructor
+//     Node(int val){
+//         data=val;
+//         next=NULL;
+//     }
+// };
+// Node* InsertAtKthPosition(Node* head, int k, int val){
+//     Node* newnode=new Node(val);
+//     if(k==1){
+//         newnode->next=head;
+//         return newnode;
+//     }
+//     Node*temp=head;
+    
+//     for(int i=0;i<k-1 && temp!=NULL;i++){
+//         temp=temp->next;
+//     }
+//     newnode->next=temp->next;
+//     temp->next=newnode;
+//     return head;
+    
+// }
+
+// void Traversal(Node* head){//Node* head: First node ka address receive karega.
+// //Hum ek temporary pointer bana rahe hain.
+// //Taaki hum linked list ko traverse kar sakein without changing original head.
+//     Node* temp=head;
+//     while(temp!=NULL){
+//         cout<<temp->data<<" ";
+//         temp=temp->next;
+//     }
+    
+// }
+// int main(){
+//     //new dynamically memory allocate karta hai aur node ka address return karta hai.
+//     Node*head=new Node(10);
+//     Node* second=new Node(20);
+//     Node*third=new Node(30);
+//     Node*fourth=new Node(40);
+    
+//     head->next=second;
+//     second->next=third;
+//     third->next=fourth;
+//     cout << "Before Linked List: ";
+//     Traversal(head);
+    
+//     head=InsertAtKthPosition(head,2,50);
+//     cout << "\nAfter Linked List: ";
+//     Traversal(head);
+    
+    
+// }
+
+
+//5. Insert Before Value X
+// Algorithm
+// Check whether the linked list is empty because insertion before a value is not possible when no nodes exist.
+
+// If the target value is present at the head node, perform a head insertion and return the updated list.
+
+// Traverse the linked list while checking the value stored in the next node.
+
+// Stop traversal when the next node contains the target value because insertion must happen before it.
+
+// Create a new node and connect it to the target node so that the remaining list remains unchanged.
+
+// Update the previous node's next pointer to the new node and return the head pointer.
+
+// Time Complexity: O(N) because the target value may be present near the end of the linked list.
+
+// Space Complexity: O(1) because only traversal pointers are used.
