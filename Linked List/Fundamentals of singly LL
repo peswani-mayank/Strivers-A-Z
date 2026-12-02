@@ -472,4 +472,236 @@
 //     display(head);
 // }
 
+//6. Delete Head Node
+// Algorithm
+// Check whether the linked list is empty because no deletion can be performed on an empty list.
+
+// Store the current head node temporarily because it will be removed from memory.
+
+// Move the head pointer to the second node of the linked list.
+
+// Disconnect the old head node from the remaining list structure.
+
+// Delete the stored node to free its memory safely.
+
+// Return the updated head pointer representing the modified linked list.
+
+// Time Complexity: O(1) because deletion occurs directly at the beginning without traversal.
+
+// Space Complexity: O(1) because only one temporary pointer is required.
+// #include<bits/stdc++.h>
+// using namespace std;
+// class Node{
+//     public:
+//     int data;
+//     Node*next;
+//     Node(int val){
+//         data=val;
+//         next=NULL;
+//     }
+// };
+// Node* DeleteHeadNode(Node*head){
+//     if(head==NULL){
+//         return NULL;
+//     }
+//     Node*temp=head;//Old head save karo
+//     head=head->next;//Head ko next node par move karo
+//     delete temp;//Old head delete karo
+//     return head;//Updated head return karo
+    
+// }
+// void display(Node* head){
+//     Node*temp=head;
+//     while(temp!=NULL){
+//         cout<<temp->data<<" ";
+//         temp=temp->next;
+//     }
+// }
+// int main(){
+//     Node*head=new Node(10);
+//     Node*first=new Node(20);
+//     Node*second=new Node(30);
+//     Node*third=new Node(40);
+    
+//     head->next=first;
+//     first->next=second;
+//     second->next=third;
+    
+//     cout<<"Before Linked list: ";
+//     display(head);
+    
+//     head=DeleteHeadNode(head);
+//     cout<<"\nAfter Linked list: ";
+//     display(head);
+// }
+
+
+//7. Delete Tail Node
+// Algorithm
+// Check whether the linked list is empty because there is no node available for deletion.
+
+// If only one node exists, delete it and return NULL because the list becomes empty.
+
+// Start traversing from the head node to locate the second-last node of the linked list.
+
+// Continue moving forward until the node whose next node is the tail is reached.
+
+// Store the tail node temporarily because it will be removed.
+
+// Update the second-last node's next pointer to NULL, delete the tail node, and return the head.
+
+// Time Complexity: O(N) because we must reach the second-last node before removing the tail.
+
+// Space Complexity: O(1) because only temporary pointers are used.
+
+// #include<bits/stdc++.h>
+// using namespace std;
+// class Node{
+//     public:
+//     int data;
+//     Node*next;
+//     Node(int val){
+//         data=val;
+//         next=NULL;
+//     }
+// };
+// Node* DeleteTailNode(Node*head){
+//     if(head==NULL){
+//         return NULL;
+//     }
+//     //Why do we need the single-node condition?
+//     //Because if only one node exists:
+//     //10 → NULL
+//     //We cannot use temp->next->next when temp->next is NULL. So we handle this case separately.
+//     if(head->next==NULL){
+//         delete head;
+//         return NULL;
+//     }
+//     Node*temp=head;
+//     while(temp->next->next!=NULL){
+//         temp=temp->next;
+//     }
+//      delete temp->next;
+//     temp->next=NULL;
+//     return head;
+   
+    
+// }
+// void display(Node* head){
+//     Node*temp=head;
+//     while(temp!=NULL){
+//         cout<<temp->data<<" ";
+//         temp=temp->next;
+//     }
+// }
+// int main(){
+//     Node*head=new Node(10);
+//     Node*first=new Node(20);
+//     Node*second=new Node(30);
+//     Node*third=new Node(40);
+    
+//     head->next=first;
+//     first->next=second;
+//     second->next=third;
+    
+//     cout<<"Before Linked list: ";
+//     display(head);
+    
+//     head=DeleteTailNodeNode(head);
+//     cout<<"\nAfter Linked list: ";
+//     display(head);
+// }
+
+// For example:
+
+// 10 → 20 → 30 → 40 → NULL
+// Iteration	temp	temp->next->next
+// 1	          10	30
+// 2	          20	40
+// Stop	          30	NULL
+
+// Now temp points to 30.
+
+
+//8. Delete Kth Node
+// Algorithm
+// Check whether the linked list is empty because deletion cannot be performed on an empty structure.
+
+// If K equals 1, perform a head deletion since the first node must be removed.
+
+// Traverse the linked list until the node immediately before the Kth position is reached.
+
+// Store the Kth node temporarily because its connection needs to be removed safely.
+
+// Connect the previous node directly to the node after the Kth node to preserve the remaining list.
+
+// Delete the stored node and return the head pointer of the modified linked list.
+
+// Time Complexity: O(N) because reaching the Kth position may require traversing multiple nodes.
+
+// Space Complexity: O(1) because only a constant number of pointers are maintained.
+// #include<bits/stdc++.h>
+// using namespace std;
+// class Node{
+//     public:
+//     int data;
+//     Node*next;
+//     Node(int val){
+//         data=val;
+//         next=NULL;
+//     }
+// };
+
+// Node* DeleteNodeAtKthPos(Node* head,int k){
+//     if(head==NULL || k<0){
+//         return head;
+//     }
+    
+//     if(k==1){
+//         Node*temp=head;
+//         head=head->next;
+//         delete temp;
+//         return head;
+//     }
+//     Node*temp=head;
+//     Node* prev=NULL;
+//     int count=0;
+//     while(temp!=NULL){
+//         count++;
+//         if(count==k){
+//             prev->next=prev->next->next;
+//             delete temp;
+//             break;
+//         }
+//         prev=temp;
+//         temp=temp->next;
+//     }
+    
+//     return head;
+    
+// }
+// void display(Node* head){
+//     Node*temp=head;
+//     while(temp!=NULL){
+//         cout<<temp->data<<" ";
+//         temp=temp->next;
+//     }
+// }
+// int main(){
+//     Node*head=new Node(10);
+//     Node*first=new Node(20);
+//     Node*second=new Node(30);
+//     Node*third=new Node(40);
+    
+//     head->next=first;
+//     first->next=second;
+//     second->next=third;
+    
+//     cout<<"Before Linked list: ";
+//     display(head);
+    
+//     head=DeleteNodeAtKthPos(head,5);
+//     cout<<"\nAfter Linked list: ";
+//     display(head);
+// }
 
