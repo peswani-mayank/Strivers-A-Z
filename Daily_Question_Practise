@@ -1371,7 +1371,7 @@ public:
 //time:o(n*n)
 
 
-//rotate matrix by 90 degree in anti clockwise on gfg 
+//27.rotate matrix by 90 degree in anti clockwise on gfg 
 class Solution {
   public:
     void rotateMatrix(vector<vector<int>>& mat) {
@@ -1434,6 +1434,7 @@ public:
 //if we are using map inplace of unordered map then time complexity would be o(nlogn)
 
 
+//28.
 //3 sum
 
 class Solution {
@@ -1477,6 +1478,7 @@ public:
 //time:o(nlogn)+o(n*n)-->total:o(n*n)
 //space o(1);
 
+//29
 //4sum
 class Solution {
 public:
@@ -1644,7 +1646,7 @@ public:
 //space:o(1)
 
 
-//sort an array of 0's, 1's and 2's 
+//30.sort an array of 0's, 1's and 2's 
 // //Dutch national flag algorithm:The Dutch National Flag Algorithm is an efficient 
 // //sorting algorithm used to sort an array containing three distinct values, generally 
 // //0, 1, and 2, in a single traversal without using extra arrays.
@@ -1696,7 +1698,7 @@ public:
     
 // }
 
-//Given an integer array nums, find the subarray with the largest sum and return the sum
+//31.Given an integer array nums, find the subarray with the largest sum and return the sum
 // //of the elements present in that subarray.
 // //A subarray is a contiguous non-empty sequence of elements within an array.
 
@@ -1795,3 +1797,29 @@ public:
 //     return 0;
 // }
 
+//32.Traversal in Linked List
+/*
+// Definition of singly linked list:
+// class ListNode{
+//   public:
+//     int data;
+//     ListNode *next;
+//     ListNode() : data(0), next(nullptr) {}
+//     ListNode(int x) : data(x), next(nullptr) {}
+//     ListNode(int x, ListNode *next) : data(x), next(next) {}
+// };
+// */
+
+// class Solution {
+// public:
+//     vector<int> LLTraversal(ListNode *head) {
+//         vector<int>ans;
+//         ListNode*temp=head;
+//         while(temp!=NULL){
+//             ans.push_back(temp->data);
+//             temp=temp->next;
+//         }
+//         return ans;
+
+//     }
+// };
