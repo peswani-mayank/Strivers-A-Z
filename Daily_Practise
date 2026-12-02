@@ -3903,3 +3903,67 @@ public:
 //     cout << "\nAfter Linked List: ";
 //     Traversal(head);
 // }
+
+
+//6. Delete Head Node
+// Algorithm
+// Check whether the linked list is empty because no deletion can be performed on an empty list.
+
+// Store the current head node temporarily because it will be removed from memory.
+
+// Move the head pointer to the second node of the linked list.
+
+// Disconnect the old head node from the remaining list structure.
+
+// Delete the stored node to free its memory safely.
+
+// Return the updated head pointer representing the modified linked list.
+
+// Time Complexity: O(1) because deletion occurs directly at the beginning without traversal.
+
+// Space Complexity: O(1) because only one temporary pointer is required.
+// #include<bits/stdc++.h>
+// using namespace std;
+// class Node{
+//     public:
+//     int data;
+//     Node*next;
+//     Node(int val){
+//         data=val;
+//         next=NULL;
+//     }
+// };
+// Node* DeleteHeadNode(Node*head){
+//     if(head==NULL){
+//         return NULL;
+//     }
+//     Node*temp=head;//Old head save karo
+//     head=head->next;//Head ko next node par move karo
+//     delete temp;//Old head delete karo
+//     return head;//Updated head return karo
+    
+// }
+// void display(Node* head){
+//     Node*temp=head;
+//     while(temp!=NULL){
+//         cout<<temp->data<<" ";
+//         temp=temp->next;
+//     }
+// }
+// int main(){
+//     Node*head=new Node(10);
+//     Node*first=new Node(20);
+//     Node*second=new Node(30);
+//     Node*third=new Node(40);
+    
+//     head->next=first;
+//     first->next=second;
+//     second->next=third;
+    
+//     cout<<"Before Linked list: ";
+//     display(head);
+    
+//     head=DeleteHeadNode(head);
+//     cout<<"\nAfter Linked list: ";
+//     display(head);
+// }
