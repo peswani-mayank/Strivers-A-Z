@@ -1913,3 +1913,46 @@ public:
 //             return head;
 //         }
 // };
+
+
+//36. Insertion before the value X in Linked List
+/*
+// Definition of singly linked list:
+// class ListNode{
+//   public:
+//     int data;
+//     ListNode *next;
+//     ListNode() : data(0), next(nullptr) {}
+//     ListNode(int x) : data(x), next(nullptr) {}
+//     ListNode(int x, ListNode *next) : data(x), next(next) {}
+// };
+// */
+
+// class Solution {
+//     public:
+//         ListNode* insertBeforeX(ListNode* &head, int X, int val) {
+//             //your code goes here
+//             ListNode*newnode=new ListNode(val);
+//             ListNode*temp=head;
+//             if(head==NULL){
+//                 delete newnode;
+//                 return head;
+//             }
+//             if(head->data==X){
+//                 newnode->next=head;
+//                 return newnode;
+//             }
+            
+//             while(temp->next!=NULL && temp->next->data!=X){
+//                 temp=temp->next;
+//             }
+//             if(temp->next==NULL){
+//                 delete newnode;
+//                 return head;
+//             }
+//             newnode->next=temp->next;
+//             temp->next=newnode;
+//             return head;
+
+//         }
+// };
