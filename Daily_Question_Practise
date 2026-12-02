@@ -1848,3 +1848,36 @@ public:
 //             return head;
 //         }
 // };
+
+
+//34.Insertion at the tail of Linked List
+/*
+// Definition of singly linked list:
+// class ListNode{
+//   public:
+//     int data;
+//     ListNode *next;
+//     ListNode() : data(0), next(nullptr) {}
+//     ListNode(int x) : data(x), next(nullptr) {}
+//     ListNode(int x, ListNode *next) : data(x), next(next) {}
+// };
+// */
+
+// class Solution {
+//     public:
+//         ListNode* insertAtTail(ListNode* &head, int X) {
+//             //your code goes here
+//             ListNode*newnode=new ListNode(X);
+//             if(head==NULL){
+//                 return newnode;
+//             }
+            
+//             ListNode*temp=head;
+//             while(temp->next!=NULL){
+//                 temp=temp->next;
+//             }
+//             temp->next=newnode;
+//             return head;
+
+//         }
+// };
