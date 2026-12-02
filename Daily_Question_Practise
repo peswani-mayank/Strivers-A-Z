@@ -1881,3 +1881,35 @@ public:
 
 //         }
 // };
+
+//35.Insertion at the Kth position of Linked List
+/*
+// Definition of singly linked list:
+// class ListNode{
+//   public:
+//     int data;
+//     ListNode *next;
+//     ListNode() : data(0), next(nullptr) {}
+//     ListNode(int x) : data(x), next(nullptr) {}
+//     ListNode(int x, ListNode *next) : data(x), next(next) {}
+// };
+// */
+
+// class Solution {
+//     public:
+//         ListNode* insertAtKthPosition(ListNode* &head, int X, int K) {
+//             //your code goes here
+//             ListNode*newnode=new ListNode(X);
+//             if(K==1){
+//                 newnode->next=head;
+//                 return newnode;
+//             }
+//             ListNode*temp=head;
+//             for(int i=0;i<K-2;i++ && temp!=NULL){
+//                 temp=temp->next;
+//             }
+//             newnode->next=temp->next;
+//             temp->next=newnode;
+//             return head;
+//         }
+// };
