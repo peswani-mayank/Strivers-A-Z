@@ -4136,3 +4136,83 @@ public:
 //     cout<<"\nAfter Linked list: ";
 //     display(head);
 // }
+
+//9. Delete Node with Value X
+// Algorithm
+// Check whether the linked list is empty because no deletion can be performed when no nodes exist.
+
+// If the head node itself contains value X, perform a head deletion and return the updated list.
+
+// Traverse the linked list while checking the value stored in the next node.
+
+// Stop traversal when the next node contains the target value because that node must be removed.
+
+// Store the target node temporarily and connect the previous node directly to the node after it.
+
+// Delete the stored node and return the head pointer of the modified linked list.
+
+// Time Complexity: O(N) because the target value may appear at the last node of the linked list.
+
+// Space Complexity: O(1) because only traversal pointers are used during deletion.
+
+
+// #include<bits/stdc++.h>
+// using namespace std;
+// class Node{
+//     public:
+//     int data;
+//     Node*next;
+//     Node(int val){
+//         data=val;
+//         next=NULL;
+//     }
+// };
+
+// Node* DeleteNodeXValue(Node*head,int x){
+//     if(head==NULL){
+//         return NULL;
+//     }
+//     if(head->data==x){
+//         Node*temp=head;
+//         head=head->next;
+//         delete temp;
+//         return head;
+//     }
+//     Node*temp=head;
+//     Node*prev=NULL;
+//     while(temp!=NULL){
+//         if(temp->data==x){
+//             prev->next=prev->next->next;
+//             delete temp;
+//             break;
+//         }
+//         prev=temp;
+//         temp=temp->next;
+//     }
+//     return head;
+    
+// }
+// void display(Node* head){
+//     Node*temp=head;
+//     while(temp!=NULL){
+//         cout<<temp->data<<" ";
+//         temp=temp->next;
+//     }
+// }
+// int main(){
+//     Node*head=new Node(10);
+//     Node*first=new Node(20);
+//     Node*second=new Node(30);
+//     Node*third=new Node(40);
+    
+//     head->next=first;
+//     first->next=second;
+//     second->next=third;
+    
+//     cout<<"Before Linked list: ";
+//     display(head);
+    
+//     head=DeleteNodeXValue(head,20);
+//     cout<<"\nAfter Linked list: ";
+//     display(head);
+// }
