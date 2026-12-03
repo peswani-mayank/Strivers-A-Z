@@ -445,3 +445,79 @@
 //     head=DeleteHeadNode(head);
 //     display(head);
 // }
+
+//7. Delete Tail Node
+// // Algorithm
+// // Check whether the DLL is empty because there is nothing to delete.
+
+// // If only one node exists, delete it and return NULL.
+
+// // Traverse the DLL until the tail node is reached.
+
+// // Identify the node immediately before the tail because it will become the new tail.
+
+// // Disconnect the current tail node by updating both pointer links.
+
+// // Delete the tail node and return the head pointer.
+
+// // Time Complexity: O(N) because reaching the tail may require traversal.
+
+// // Space Complexity: O(1) because only temporary pointers are maintained.
+
+// #include<bits/stdc++.h>
+// using namespace std;
+// class Node{
+//     public:
+//     int data;
+//     Node*next;
+//     Node*prev;
+//     Node(int val){
+//         data=val;
+//         next=NULL;
+//         prev=NULL;
+//     }
+// };
+// Node*DeleteTailNode(Node*head){
+//     if(head==NULL){
+//         return NULL;
+//     }
+//     if(head->next==NULL){
+//         delete head;
+//         return NULL;
+//     }
+//     Node*temp=head;
+//     while(temp->next!=NULL){
+//         temp=temp->next;
+//     }
+//     Node*previous=temp->prev;
+//     delete temp;
+//     previous->next=NULL;
+//     return head;
+// }
+// void display(Node*head){
+//     Node*temp=head;
+//     while(temp!=NULL){
+//         cout<<temp->data<<" ";
+//         temp=temp->next;
+//     }
+// }
+// int main(){
+//     Node*head=new Node(10);
+//     Node*first=new Node(20);
+//     Node*second=new Node(30);
+//     Node*third=new Node(40);
+    
+//     head->next=first;
+//     first->next=second;
+//     second->next=third;
+    
+//     first->prev=head;
+//     second->prev=first;
+//     third->prev=second;
+    
+//     cout<<"new linked list: ";
+//     head=DeleteTailNode(head);
+//     display(head);
+// }
+
+
