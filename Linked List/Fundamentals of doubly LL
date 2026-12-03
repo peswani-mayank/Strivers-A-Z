@@ -138,3 +138,81 @@
 //     head=InsertAtHead(head,5);
 //     display(head); 
 // }
+
+// 3. Insert Before Tail
+// // Algorithm
+// // Check whether the DLL contains fewer than two nodes because special handling may be required.
+
+// // Traverse the DLL until the tail node is reached.
+
+// // Create a new node containing the given value.
+
+// // Locate the node immediately before the tail because insertion will happen between these two nodes.
+
+// // Update the previous and next pointers of all affected nodes so that the new node becomes part of the chain.
+
+// // Return the head pointer of the updated DLL.
+
+// // Time Complexity: O(N) because reaching the tail may require traversing the list.
+
+// // Space Complexity: O(1) because only a few pointers are maintained.
+
+// #include<bits/stdc++.h>
+// using namespace std;
+// class Node{
+//     public:
+//     int data;
+//     Node*next;
+//     Node*prev;
+//     Node(int val){
+//         data=val;
+//         next=NULL;
+//         prev=NULL;
+//     }
+// };
+// Node*InsertBeforeTail(Node*head,int x){
+//     Node*newnode=new Node(x);
+//     if(head==NULL){
+//         return newnode;
+//     }
+    
+//     Node*temp=head;
+//     while(temp->next!=NULL){
+//         temp=temp->next;
+//     }
+//     //Humne previous pointer isliye banaya kyunki agar pehle temp->prev ko 
+//     //overwrite kar dete, toh 30 ka address lose ho jaata.
+//     Node* previous=temp->prev;
+//     newnode->next=temp;
+//     newnode->prev=previous;
+//     previous->next=newnode;
+//     temp->prev=newnode;
+    
+//     return head;
+// }
+// void display(Node*head){
+//     Node*temp=head;
+//     while(temp!=NULL){
+//         cout<<temp->data<<" ";
+//         temp=temp->next;
+//     }
+// }
+// int main(){
+//     Node*head=new Node(10);
+//     Node*first=new Node(20);
+//     Node*second=new Node(30);
+//     Node*third=new Node(40);
+    
+//     head->next=first;
+//     first->next=second;
+//     second->next=third;
+    
+//     first->prev=head;
+//     second->prev=first;
+//     third->prev=second;
+    
+//     cout<<"new linked list: ";
+//     head=InsertBeforeTail(head,5);
+//     display(head);
+// }
+v
