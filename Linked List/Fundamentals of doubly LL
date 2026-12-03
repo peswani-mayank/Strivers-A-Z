@@ -16,6 +16,7 @@
 // // NULL ← 10 ⇄ 20 ⇄ 30 ⇄ 40 → NULL
 
 // // Here, 10 is the head node and 40 is the tail node.
+//Traversal in Doubly Linked List
 // #include<bits/stdc++.h>
 // using namespace std;
 // class Node{
@@ -29,7 +30,7 @@
 //       next=NULL;
 //   }
 // };
-// //Traversal in Doubly Linked List
+// 
 // //1.forward traversal;
 // // void display(Node*head){
 // //     Node*temp=head;
@@ -70,6 +71,70 @@
 //     cout<<"Doubly Linked List: ";
 //     //display(head);
 //     BackTraversal(head);
+// }
+
+//2. Insert Before Head
+// // Algorithm
+// // Create a new node containing the value X.
+
+// // Check whether the DLL is empty because the new node becomes the head if no nodes exist.
+
+// // Connect the new node's next pointer to the current head node.
+
+// // Update the current head node's previous pointer so that it points back to the new node.
+
+// // Move the head pointer to the newly created node because it is now the first node.
+
+// // Return the updated head pointer.
+// // Time Complexity: O(1) because only a fixed number of pointer updates are performed.
+// // Space Complexity: O(1) auxiliary space because no additional data structure is used.
+// #include<bits/stdc++.h>
+// using namespace std;
+// class Node{
+//     public:
+//     int data;
+//     Node*next;
+//     Node*prev;
+//     Node(int val){
+//         data=val;
+//         next=NULL;
+//         prev=NULL;
+//     }
+// };
+// Node*InsertAtHead(Node*head,int x){
+//     Node*newnode=new Node(x);
+//     if(head==NULL){
+//         return newnode;
+//     }
+    
+//     newnode->next=head;
+//     head->prev=newnode;
+//     head=newnode;
+//     return head;
+// }
+// void display(Node*head){
+//     Node*temp=head;
+//     while(temp!=NULL){
+//         cout<<temp->data<<" ";
+//         temp=temp->prev;
+//     }
+// }
+// int main(){
+//     Node*head=new Node(10);
+//     Node*first=new Node(20);
+//     Node*second=new Node(30);
+//     Node*third=new Node(40);
+    
+//     head->next=first;
+//     first->next=second;
+//     second->next=third;
+    
+//     first->prev=head;
+//     second->prev=first;
+//     third->prev=second;
     
     
+//     cout<<"new linked list: ";
+//     head=InsertAtHead(head,5);
+//     display(head); 
 // }
