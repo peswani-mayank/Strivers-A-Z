@@ -1,0 +1,75 @@
+//DOUBLY LINKED LIST:
+// // A Doubly Linked List (DLL) is a linear data structure where each node stores data
+// // along with two pointers. One pointer points to the previous node, while the other 
+// // points to the next node. This two-way connection allows traversal in both forward and backward directions.
+
+// // Each node contains:
+
+// // Data → Stores the value.
+
+// // Prev Pointer → Points to the previous node.
+
+// // Next Pointer → Points to the next node.
+
+// // Example:
+
+// // NULL ← 10 ⇄ 20 ⇄ 30 ⇄ 40 → NULL
+
+// // Here, 10 is the head node and 40 is the tail node.
+// #include<bits/stdc++.h>
+// using namespace std;
+// class Node{
+//   public:
+//   int data;
+//   Node*prev;
+//   Node*next;
+//   Node(int val){
+//       data=val;
+//       prev=NULL;
+//       next=NULL;
+//   }
+// };
+// //Traversal in Doubly Linked List
+// //1.forward traversal;
+// // void display(Node*head){
+// //     Node*temp=head;
+// //     while(temp!=NULL){
+// //         cout<<temp->data<<" ";
+// //         temp=temp->next;
+// //     }
+// // }
+
+// //2.backward traversal:
+// void BackTraversal(Node*head){
+//     if(head==NULL){
+//         return;
+//     }
+//     Node*temp=head;
+//     while(temp->next!=NULL){
+//         temp=temp->next;
+//     }
+//     while(temp!=NULL){
+//         cout<<temp->data<<" ";
+//         temp=temp->prev;
+//     }
+// }
+// int main(){
+//     Node*head=new Node(10);
+//     Node*first=new Node(20);
+//     Node*second=new Node(30);
+//     Node*third=new Node(40);
+    
+//     head->next=first;
+//     first->next=second;
+//     second->next=third;
+    
+//     first->prev=head;
+//     second->prev=first;
+//     third->prev=second;
+    
+//     cout<<"Doubly Linked List: ";
+//     //display(head);
+//     BackTraversal(head);
+    
+    
+// }
