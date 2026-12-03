@@ -215,4 +215,90 @@
 //     head=InsertBeforeTail(head,5);
 //     display(head);
 // }
-v
+
+// 4. Insert Before Kth Node
+// // Algorithm
+// // Check whether K equals 1 because insertion before the first node is a head insertion operation.
+
+// // Traverse the DLL until the Kth node is reached.
+
+// // Create a new node containing the value that needs to be inserted.
+
+// // Connect the new node with the node before the Kth node using both previous and next pointers.
+
+// // Connect the new node with the Kth node so that all links remain valid.
+
+// // Return the updated head pointer after insertion.
+
+// // Time Complexity: O(N) because locating the Kth node may require traversal.
+
+// // Space Complexity: O(1) because only constant extra memory is used.
+
+// #include<bits/stdc++.h>
+// using namespace std;
+// class Node{
+//     public:
+//     int data;
+//     Node*next;
+//     Node*prev;
+//     Node(int val){
+//         data=val;
+//         next=NULL;
+//         prev=NULL;
+//     }
+// };
+// Node*InsertBeforeKthNode(Node*head,int x,int k){
+//     Node*newnode=new Node(x);
+//     if(head==NULL){
+//         return newnode;
+//     }
+//     if(k==1){
+//         newnode->next=head;
+//         head->prev=newnode;
+//         head=newnode;
+//         return head;
+//     }
+//     int count=1;
+//     Node*temp=head;
+//     while(temp!=NULL){
+        
+//         if(count==k){
+//             Node*previous=temp->prev;
+//             newnode->next=temp;
+//             newnode->prev=previous;
+//             previous->next=newnode;
+//             temp->prev=newnode;
+        
+//         }
+//         count++;
+//         temp=temp->next;
+//     }
+//     return head;
+// }
+// void display(Node*head){
+//     Node*temp=head;
+//     while(temp!=NULL){
+//         cout<<temp->data<<" ";
+//         temp=temp->next;
+//     }
+// }
+// int main(){
+//     Node*head=new Node(10);
+//     Node*first=new Node(20);
+//     Node*second=new Node(30);
+//     Node*third=new Node(40);
+    
+//     head->next=first;
+//     first->next=second;
+//     second->next=third;
+    
+//     first->prev=head;
+//     second->prev=first;
+//     third->prev=second;
+    
+//     cout<<"new linked list: ";
+//     head=InsertBeforeKthNode(head,25,3);
+//     display(head);
+// }
+
+
