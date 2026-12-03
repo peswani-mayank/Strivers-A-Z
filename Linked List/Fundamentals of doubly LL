@@ -378,3 +378,70 @@
 //     display(head);
 // }
 
+//6. Delete Head Node
+// // Algorithm
+// // Check whether the DLL is empty because deletion cannot be performed without nodes.
+
+// // Store the current head node temporarily because it will be removed.
+
+// // Move the head pointer to the next node in the DLL.
+
+// // If a new head exists, set its previous pointer to NULL because it becomes the first node.
+
+// // Delete the old head node safely from memory.
+
+// // Return the updated head pointer.
+
+// // Time Complexity: O(1) because deletion occurs directly at the beginning of the DLL.
+
+// // Space Complexity: O(1) because only temporary pointers are used.
+
+// #include<bits/stdc++.h>
+// using namespace std;
+// class Node{
+//     public:
+//     int data;
+//     Node*next;
+//     Node*prev;
+//     Node(int val){
+//         data=val;
+//         next=NULL;
+//         prev=NULL;
+//     }
+// };
+// Node*DeleteHeadNode(Node*head){
+//     if(head==NULL){
+//         return NULL;
+//     }
+//     Node*temp=head;
+//     Node*next1=head->next;
+//     head=head->next;
+//     next1->prev=NULL;
+//     delete temp;
+//     return head;
+// }
+// void display(Node*head){
+//     Node*temp=head;
+//     while(temp!=NULL){
+//         cout<<temp->data<<" ";
+//         temp=temp->next;
+//     }
+// }
+// int main(){
+//     Node*head=new Node(10);
+//     Node*first=new Node(20);
+//     Node*second=new Node(30);
+//     Node*third=new Node(40);
+    
+//     head->next=first;
+//     first->next=second;
+//     second->next=third;
+    
+//     first->prev=head;
+//     second->prev=first;
+//     third->prev=second;
+    
+//     cout<<"new linked list: ";
+//     head=DeleteHeadNode(head);
+//     display(head);
+// }
