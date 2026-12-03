@@ -302,3 +302,79 @@
 // }
 
 
+//5. Insert Before Given Node
+// // Algorithm
+// // Create a new node containing the value X.
+
+// // Identify the node that exists immediately before the given node.
+
+// // Connect the new node with the previous node through both pointer directions.
+
+// // Connect the new node with the given node through both pointer directions.
+
+// // Update the surrounding node pointers so the DLL remains connected.
+
+// // Return the head pointer if required by the problem.
+
+// // Time Complexity: O(1) because the target node is already provided.
+
+// // Space Complexity: O(1) because only pointer modifications are performed.
+
+// #include<bits/stdc++.h>
+// using namespace std;
+// class Node{
+//     public:
+//     int data;
+//     Node*next;
+//     Node*prev;
+//     Node(int val){
+//         data=val;
+//         next=NULL;
+//         prev=NULL;
+//     }
+// };
+// Node*InsertBeforeGivenNode(Node*head,Node*temp,int x){
+//     Node*newnode=new Node(x);
+//     if(temp==NULL){
+//         return head;
+//     }
+//     if(temp==head){
+//         newnode->next=head;
+//         head->prev=head;
+//         head=newnode;
+//         return head;
+//     }
+//     Node*previous=temp->prev;
+//     newnode->next=temp;
+//     newnode->prev=previous;
+//     previous->next=newnode;
+//     temp->prev=newnode;
+//     return head;
+    
+// }
+// void display(Node*head){
+//     Node*temp=head;
+//     while(temp!=NULL){
+//         cout<<temp->data<<" ";
+//         temp=temp->next;
+//     }
+// }
+// int main(){
+//     Node*head=new Node(10);
+//     Node*first=new Node(20);
+//     Node*second=new Node(30);
+//     Node*third=new Node(40);
+    
+//     head->next=first;
+//     first->next=second;
+//     second->next=third;
+    
+//     first->prev=head;
+//     second->prev=first;
+//     third->prev=second;
+    
+//     cout<<"new linked list: ";
+//     head=InsertBeforeGivenNode(head,second,25);
+//     display(head);
+// }
+
