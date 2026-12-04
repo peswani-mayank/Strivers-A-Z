@@ -9,6 +9,7 @@
 // // // 10 → 20 → 30 → 40 → NULL
 // // // Here, 10 is the head node and NULL indicates the end of the linked list.
 
+
 // // //1. Traversal in a Singly Linked List
 // // // Algorithm
 // // // Check whether the linked list is empty. If the head is NULL, there are no nodes available to traverse.
