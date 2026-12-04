@@ -3,7 +3,6 @@
 // // // A Singly Linked List is a linear data structure in which elements are stored in separate nodes, and each node contains:
 // // // 1. Data: Stores the value.
 // // // // 2. Next: Stores the address of the next node.
-
 // // // Unlike arrays, linked list nodes are not stored in contiguous memory locations. 
 //Instead, every node points to the next node, forming a chain-like structure.
 // // // Example:
