@@ -4,7 +4,6 @@
 // // points to the next node. This two-way connection allows traversal in both forward and backward directions.
 
 // // Each node contains:
-
 // // Data → Stores the value.
 
 // // Prev Pointer → Points to the previous node.
