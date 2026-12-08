@@ -2277,5 +2277,65 @@ public:
 //     head=SegregateOddAndEven(head);
 //     display(head);
 // }
+agar esa puche ki value ko separate kro odd or even wali to uska ye brute force approach rhegi
+// time:o(n)
+// space:o(n)
+// #include<bits/stdc++.h>
+// using namespace std;
+// class Node{
+//     public:
+//     int data;
+//     Node*next;
+//     Node(int val){
+//         data=val;
+//         next=NULL;
+//     }
+// };
+// Node*SegregateOddAndEven(Node*head){
+//     Node*temp=head;
+//     vector<int>Odd1;
+//     vector<int>Even1;
+//     while(temp!=NULL){
+//         if(temp->data%2==0){
+//             Even1.push_back(temp->data);
+//         }else{
+//             Odd1.push_back(temp->data);
+//         }
+//         temp=temp->next;
+//     }
+//     temp=head;
+//     for(int i=0;i<Odd1.size();i++){
+//         temp->data=Odd1[i];
+//         temp=temp->next;
+//     }
+//     for(int i=0;i<Even1.size();i++){
+//         temp->data=Even1[i];
+//         temp=temp->next;
+//     }
+//     return head;
+// }
+// void display(Node*head){
+//     Node*temp=head;
+//     while(temp!=NULL){
+//         cout<<temp->data<<" ";
+//         temp=temp->next;
+//     }
+// }
+// int main(){
+//     Node*head=new Node(3);
+//     Node*first=new Node(20);
+//     Node*second=new Node(30);
+//     Node*third=new Node(1);
+    
+//     head->next=first;
+//     first->next=second;
+//     second->next=third;
+    
+//     cout<<"new linked list: ";
+//     head=SegregateOddAndEven(head);
+//     display(head);
+// }
+
+
 
 
