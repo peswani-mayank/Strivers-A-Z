@@ -4879,6 +4879,103 @@ public:
 //     display(head);
 // }
 
+//8. Delete Kth Node
+// // Algorithm
+// // Check whether the DLL is empty because no deletion can be performed.
+
+// // If K equals 1, perform head deletion directly.
+
+// // Traverse the DLL until the Kth node is reached.
+
+// // Identify both the previous and next nodes surrounding the Kth node.
+
+// // Connect the surrounding nodes directly using both pointer directions.
+
+// // Delete the Kth node and return the updated head pointer.
+
+// // Time Complexity: O(N) because locating the Kth node may require traversal.
+
+// // Space Complexity: O(1) because only a few pointers are used.
+
+// #include<bits/stdc++.h>
+// using namespace std;
+// class Node{
+//     public:
+//     int data;
+//     Node*next;
+//     Node*prev;
+//     Node(int val){
+//         data=val;
+//         next=NULL;
+//         prev=NULL;
+//     }
+// };
+// Node* DeleteKthNode(Node*head,int k){
+//     if(head==NULL){
+//         return NULL;
+//     }
+//     int count=0;
+//     Node*temp=head;
+//     while(temp!=NULL){
+//         count++;
+//         if(count==k){
+//             break;
+//         }
+//         temp=temp->next;
+//     }
+//     Node*prev1=temp->prev;
+//     Node*next1=temp->next;
+    
+//     if(prev1==NULL && next1==NULL){
+//         return NULL;
+//     }else if(prev1==NULL){
+//         Node*next1=head->next;
+//         head=head->next;
+//         next1->prev=NULL;
+//         delete temp;
+//         return head;
+//     }else if(next1==NULL){
+        
+//         Node*previous=temp->prev;
+//         delete temp;
+//         previous->next=NULL;
+//         return head;
+//     }else{
+//         prev1->next=next1;
+//         next1->prev=prev1;
+//         temp->next==NULL;
+//         temp->prev==NULL;
+//         delete temp;
+//     }
+//     return head;
+// }
+// void display(Node*head){
+//     Node*temp=head;
+//     while(temp!=NULL){
+//         cout<<temp->data<<" ";
+//         temp=temp->next;
+//     }
+// }
+// int main(){
+//     Node*head=new Node(10);
+//     Node*first=new Node(20);
+//     Node*second=new Node(30);
+//     Node*third=new Node(40);
+    
+//     head->next=first;
+//     first->next=second;
+//     second->next=third;
+    
+//     first->prev=head;
+//     second->prev=first;
+//     third->prev=second;
+    
+//     cout<<"new linked list: ";
+//     head=DeleteKthNode(head,4);
+//     display(head);
+// }
+
+
 
 
 
