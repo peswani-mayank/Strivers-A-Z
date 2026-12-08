@@ -38,3 +38,6 @@ class Solution {
             return dummy->next;
         }
 };
+
+
+//2.Segregate odd and even nodes in Linked List
