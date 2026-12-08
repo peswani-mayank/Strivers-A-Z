@@ -341,6 +341,7 @@ agar esa puche ki value ko separate kro odd or even wali to uska ye brute force 
 // }
 
 //3.Sort a Linked List of 0s, 1s and 2s by Changing Links
+// //Sort a Linked List of 0s, 1s and 2s by Changing Links
 // //time:o(n)
 // //space:o(1)
 // #include<bits/stdc++.h>
@@ -354,53 +355,61 @@ agar esa puche ki value ko separate kro odd or even wali to uska ye brute force 
 //         next=NULL;
 //     }
 // };
-// Node*SegregateOddAndEven(Node*head){
+// Node*SortZeroOneTwo(Node*head){
 //     Node*temp=head;
+// Agar list empty hai ya sirf ek node hai
 //     if(head==NULL || head->next==NULL){
 //         return head;
 //     }
+        // 0 wali linked list ke head aur tail
 //     Node*Zero_head=NULL;
 //     Node*Zero_tail=NULL;
-    
+        // 1 wali linked list ke head aur tail
 //     Node*One_head=NULL;
 //     Node*One_tail=NULL;
-    
+        // 2 wali linked list ke head aur tail
 //     Node*Two_head=NULL;
 //     Node*Two_tail=NULL;
-    
+        // Original linked list ko traverse karenge// Agar current node ka data 0 hai
 //     while(temp!=NULL){
-//         Node*nextnode=temp->next;
+//         Node*nextnode=temp->next;// Next node ka address save kar lo
 //         temp->next=NULL;
-//         if(temp->data==1){
+//         if(temp->data==1){ // Agar current node ka data 1 hai
 //             if(One_head==NULL){
 //                 One_head=One_tail=temp;
-//             }else{
+//             }else{// Current node ko one list ke end mein jodo
 //                 One_tail->next=temp;
-//                 One_tail=temp;
+//                 One_tail=temp;// Tail update karo
 //             }
-//         }else if(temp->data==0){
-//             if(Zero_head==NULL){
+//         }else if(temp->data==0){// Agar current node ka data 0 hai
+//             if(Zero_head==NULL){// Zero list empty hai toh first node set karo
 //                 Zero_head=Zero_tail=temp;
 //             }else{
+                    // Current node ko zero list ke end mein jodo
 //                 Zero_tail->next=temp;
-//                 Zero_tail=temp;
+//                 Zero_tail=temp;// Tail ko update karo
 //             }
 //         }else{
+// Agar current node ka data 2 hai
 //             if(Two_head==NULL){
 //                 Two_head=Two_tail=temp;
 //             }else{
-//                 Two_tail->next=temp;
-//                 Two_tail=temp;
+//                 Two_tail->next=temp;// Current node ko two list ke end mein jod
+//                 Two_tail=temp;  // Tail update karo
 //             }
 //         }
-//         temp=nextnode;
+//         temp=nextnode;// Original list ke next node par move karo
 //     }
+        // Ab teeno lists ko connect karenge
+       // 0 wali list ko 1 wali list se connect karo
 //     if(Zero_tail!=NULL){
 //         Zero_tail->next=One_head;
 //     }
+// 1 wali list ko 2 wali list se connect karo
 //     if(One_tail!=NULL){
 //         One_tail->next=Two_head;
 //     }
+// Final head decide karo
 //     if(Zero_head!=NULL){
 //         return Zero_head;
 //     }else if(One_head!=NULL){
@@ -429,11 +438,9 @@ agar esa puche ki value ko separate kro odd or even wali to uska ye brute force 
 //     third->next=fourth;
     
 //     cout<<"new linked list: ";
-//     head=SegregateOddAndEven(head);
+//     head=SortZeroOneTwo(head);
 //     display(head);
 // }
-
-
 
 
 
