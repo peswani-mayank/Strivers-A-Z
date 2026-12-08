@@ -40,4 +40,108 @@ class Solution {
 };
 
 
-//2.Segregate odd and even nodes in Linked List
+//2. Segregate odd and even nodes in Linked List
+// //brute force:
+// //time:o(2n);
+// //space:o(n) because here we are using extra array 
+
+// #include<bits/stdc++.h>
+// using namespace std;
+
+// class Node{
+//     public:
+//     int data;
+//     Node*next;
+
+//     Node(int val){
+//         data=val;
+//         next=NULL;
+//     }
+// };
+
+// Node* SegregateOddAndEven(Node*head){
+
+//     Node*temp=head;  // Temporary pointer, jo linked list traverse karega
+
+//     // Agar list empty hai ya sirf ek node hai, toh return kar do
+//     if(head==NULL || head->next==NULL){
+//         return head;
+//     }
+
+//     vector<int>ans;  // Odd aur even position ke elements store karne ke liye
+
+//     // STEP 1: Odd positions ke elements store karna (1st, 3rd, 5th...)
+//     while(temp!=NULL && temp->next!=NULL){
+
+//         ans.push_back(temp->data);  // Current node ka data vector mein add karo
+
+//         temp=temp->next->next;  // Do nodes aage move karo
+//     }
+
+//     // Agar last odd position ka node bach gaya hai, toh uska data add karo
+//     if(temp!=NULL){
+//         ans.push_back(temp->data);
+//     }
+
+//     // STEP 2: Even positions se traversal start karo (2nd, 4th, 6th...)
+//     temp=head->next;
+
+//     while(temp!=NULL && temp->next!=NULL){
+
+//         ans.push_back(temp->data);  // Current even position ka data add karo
+
+//         temp=temp->next->next;  // Do nodes aage move karo
+//     }
+
+//     // Agar last even position ka node bach gaya hai, toh uska data add karo
+//     if(temp!=NULL){
+//         ans.push_back(temp->data);
+//     }
+
+//     // STEP 3: Vector ke elements ko original linked list mein copy karna
+//     temp=head;  // Wapas first node par aao
+
+//     int i=0;  // Vector ke index ko track karne ke liye
+
+//     while(temp!=NULL){
+
+//         temp->data=ans[i];  // Vector ka current element node mein copy karo
+
+//         i++;  // Vector ke next element par jao
+
+//         temp=temp->next;  // Linked list ke next node par jao
+//     }
+
+//     return head;  // Updated linked list return karo
+// }
+
+// void display(Node*head){
+
+//     Node*temp=head;
+
+//     while(temp!=NULL){
+//         cout<<temp->data<<" ";  // Current node ka data print karo
+//         temp=temp->next;  // Next node par move karo
+//     }
+// }
+
+// int main(){
+
+//     Node*head=new Node(10);
+//     Node*first=new Node(20);
+//     Node*second=new Node(30);
+//     Node*third=new Node(40);
+
+//     // Linked list ke nodes ko connect karna
+//     head->next=first;
+//     first->next=second;
+//     second->next=third;
+
+//     cout<<"New linked list: ";
+
+//     head=SegregateOddAndEven(head);  // Odd-even positions segregate karo
+
+//     display(head);  // Final linked list print karo
+// }
+
+//optimal:
