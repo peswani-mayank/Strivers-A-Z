@@ -401,9 +401,14 @@ agar esa puche ki value ko separate kro odd or even wali to uska ye brute force 
 //     }
         // Ab teeno lists ko connect karenge
        // 0 wali list ko 1 wali list se connect karo
-//     if(Zero_tail!=NULL){
-//         Zero_tail->next=One_head;
-//     }
+// //     if(Zero_Tail!=NULL){
+//             if(One_Head!=NULL){
+//                 Zero_Tail->next=One_Head;
+//             }else{
+//                 Zero_Tail->next=Two_Head;
+//             }
+            
+//         }
 // 1 wali list ko 2 wali list se connect karo
 //     if(One_tail!=NULL){
 //         One_tail->next=Two_head;
