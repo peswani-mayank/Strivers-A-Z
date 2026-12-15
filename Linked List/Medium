@@ -24,6 +24,7 @@ public:
 };
 
 
+
 2. delete middle node in the ll
 /**
  * Definition for singly-linked list.
