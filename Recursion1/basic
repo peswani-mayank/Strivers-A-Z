@@ -614,21 +614,53 @@
 // }
 
 //sum of array elements using recursion 
-#include<bits/stdc++.h>
-using namespace std;
-int sumArray(vector<int>arr,int i){
-    if(i==arr.size()){
-        return 0;
-    }
-    return arr[i]+sumArray(arr,i+1);
-}
-int main(){
-    int n;
-    cin>>n;
-    vector<int> arr(n);
-    for(int i=0;i<n;i++){
-        cin>>arr[i];
-    }
-    int result=sumArray(arr,0);
-    cout<<result;
-}
+// #include<bits/stdc++.h>
+// using namespace std;
+// int sumArray(vector<int>arr,int i){
+//     if(i==arr.size()){
+//         return 0;
+//     }
+//     return arr[i]+sumArray(arr,i+1);
+// }
+// int main(){
+//     int n;
+//     cin>>n;
+//     vector<int> arr(n);
+//     for(int i=0;i<n;i++){
+//         cin>>arr[i];
+//     }
+//     int result=sumArray(arr,0);
+//     cout<<result;
+// }
+
+
+//MULTIPLE RECURSION CALLS: Ek function ke andar do ya do se zyada recursive calls hoti hain.
+
+//example: 
+// void fun(int n) {
+//     if(n == 0) return;
+//     fun(n - 1);
+//     fun(n - 1);
+// }
+
+//fibonacci number 
+// #include<bits/stdc++.h>
+// using namespace std;
+// int fibonacci(int n){
+//     if(n<=1){
+//         return n;
+//     }
+//     return fibonacci(n-1)+fibonacci(n-2);
+// }
+// int main(){
+//     int n;
+//     cin>>n;
+//     cout<<fibonacci(n);
+// }
+
+//time:o(2 raise to power n)
+//space:o(n)
+
+//NOW LETS UNDERSTANT SUBSEQUENCES
+//SUBSEQUENCES: A subsequence is a sequence that we get by deleting zero or more elements 
+//from the original array, while maintaining the relative order of the remaining elements.
