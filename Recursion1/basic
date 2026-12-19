@@ -719,5 +719,6 @@ int main(){
     vector<int>arr={3,1,2};
      vector<int>ds;// Data structure to store the current subsequence
      print(0,arr,ds);
-     
 }
+//time:o(n*2^n);
+//space:o(n)
