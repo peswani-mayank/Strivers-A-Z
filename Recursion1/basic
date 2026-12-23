@@ -849,3 +849,27 @@ int main(){
 // }
 //time:o(n*2^n);
 //space:o(n)
+
+//Check if there exists a subsequence with sum K
+class Solution{
+    public:
+    bool checkSubsequenceSum(vector<int>& nums, int k) {
+         //your code goes here
+         return solve(0,nums,k,0);
+    }
+    bool solve(int i,vector<int>arr,int k,int sum){
+        if(i==arr.size()){
+            if(sum==k){
+                return true;
+            }else{
+                return false;
+            }
+        }
+    
+    sum+=arr[i];
+    bool left=solve(i+1,arr,k,sum);
+    sum-=arr[i];
+    bool right=solve(i+1,arr,k,sum);
+    return left || right;
+    }
+};
