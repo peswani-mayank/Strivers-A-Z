@@ -5402,4 +5402,35 @@ int main(){
 
 //time:o(n*2^n);
 //space:o(n)
-
+//count the subsequence whose sum is equal to k(target sum)
+// #include<bits/stdc++.h>
+// using namespace std;
+// int countSubSequenceWhoseSumIsK(int i,vector<int>arr,int target,int sum){
+//     // Base case: all elements have been considered
+//     if(i==arr.size()){
+//         // If current sum equals target, count this subsequence
+//         if(sum==target){
+//             return 1;
+//         }else{
+//             return 0;
+//         }
+//     }
+//     // Take: include the current element in the subsequence
+//     sum+=arr[i];
+//     // Recursively count subsequences by taking the current element
+//     int left=countSubSequenceWhoseSumIsK(i+1,arr,target,sum);
+//     // Backtrack: remove the current element's contribution
+//     sum-=arr[i];
+//      // Not Take: exclude the current element from the subsequence
+//     int right=countSubSequenceWhoseSumIsK(i+1,arr,target,sum);
+    
+//     return left+right;// Total count = subsequences from Take + subsequences from Not Take
+// }
+// int main(){
+//     vector<int>arr={1,2,1};
+//     int target=2;
+    
+//     cout<<countSubSequenceWhoseSumIsK(0,arr,target,0);
+// }
+//time:o(n*2^n);
+//space:o(n)
