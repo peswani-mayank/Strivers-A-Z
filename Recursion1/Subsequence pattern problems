@@ -1,0 +1,40 @@
+//1. print the subsequence
+// #include<bits/stdc++.h>
+// using namespace std;
+// // Function to print all subsequences using recursion
+// void print(int idx,vector<int>arr,vector<int>ds){
+//     int n=arr.size();
+//     // BASE CASE:
+//     // If idx reaches the size of array,
+//     // it means we have processed all elements.
+//     if(idx>=n){
+//         // Print the current subsequence stored in ds
+//         for(int x:ds){
+//             cout<<x<<" ";
+//         }
+//         cout<<endl;// Move to the next line after printing one subsequence
+//         return;// Return from the current recursive call
+//     }
+//     // ---------------- PICK CONDITION ----------------
+//      // Pick the current element and add it to ds
+//     ds.push_back(arr[idx]);
+//     // Move to the next index with the current element picked
+//     print(idx+1,arr,ds);
+//     // ---------------- BACKTRACKING ----------------
+//     // Remove the previously picked element
+//     // to restore ds to its previous state
+//     ds.pop_back();
+//     // ---------------- NOT PICK CONDITION ----------------
+
+//     // Do not pick the current element
+//     // Simply move to the next index
+//     print(idx+1,arr,ds);
+// }
+// int main(){
+//     vector<int>arr={3,1,2};
+//      vector<int>ds;// Data structure to store the current subsequence
+//      print(0,arr,ds);
+     
+// }
+// //time:o(n*2^n);
+// //space:o(n)
