@@ -5356,6 +5356,50 @@ int main(){
 //time:o(n*2^n);
 //space:o(n)
 
+//now here we will print only one subsequence whose sum is equal to k 
+// #include<bits/stdc++.h>
+// using namespace std;
+// bool printSubsequenceSumK(int i,vector<int>arr,vector<int>ds,int sum,int sum1){
+//     // Base Case: Check whether all array elements have been processed
+//     if(i==arr.size()){
+//         // Check if the current subsequence sum equals the target sum
+//         if(sum==sum1){
+//             // Print the subsequence if its sum matches the target
+//             for(int x:ds){
+//                 cout<<x<<" ";
+//             }
+//             cout<<endl;
+//             return true;// Return true because a valid subsequence has been found
+//         }else{
+//             return false;// Return false because the current subsequence sum doesn't match
+//         }
+        
+//     }
+//     // TAKE: Include the current array element in the subsequence
+//     ds.push_back(arr[i]);
+//     // Add the current element to the subsequence sum
+//     sum+=arr[i];
+//     // Recursively explore the TAKE possibility at the next index
+//     if(printSubsequenceSumK(i+1,arr,ds,sum,sum1)==true){
+//         // If TAKE finds a valid subsequence, stop further recursion
+//         return true;
+//     }
+//     // BACKTRACK: Remove the current element from the sum
+//     sum-=arr[i];
+//     // Remove the last selected element from the subsequence
+//     ds.pop_back();
+//     // NOT TAKE: Skip the current element and explore the next index
+//     if(printSubsequenceSumK(i+1,arr,ds,sum,sum1)==true){
+//         return true;// If NOT TAKE finds a valid subsequence, return true
+//     }
+//     return false;// Return false if neither TAKE nor NOT TAKE finds a valid subsequence
+// }
+// int main(){
+//     vector<int>arr={1,2,1};
+//     vector<int>ds;
+//     printSubsequenceSumK(0,arr,ds,0,2);
+// }
 
-
+//time:o(n*2^n);
+//space:o(n)
 
