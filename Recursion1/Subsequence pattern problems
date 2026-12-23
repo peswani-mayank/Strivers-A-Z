@@ -38,3 +38,47 @@
 // }
 // //time:o(n*2^n);
 // //space:o(n)
+
+//2. printing subsequences whose sum is k
+// #include<bits/stdc++.h>
+// using namespace std;
+// void printSubsequenceSumK(int i,vector<int>arr,vector<int>ds,int sum1,int sum){
+//     // BASE CASE: All array elements have been considered
+//     if(i==arr.size()){
+//         // Check whether current subsequence sum equals target sum
+//         if(sum==sum1){
+//              // Traverse all elements of the current subsequenc
+             
+//             for(int x:ds){
+//                 // Print each selected element
+//                 cout<<x<<" ";
+//             }
+//             cout<<endl;
+//         }
+//         // Stop this recursive call because all elements are processed
+//         return;
+//     }
+//      // TAKE: Include the current array element in the subsequence
+//     ds.push_back(arr[i]);
+//      // Add the selected element to the current sum
+//     sum+=arr[i];
+//     // Recursive call: Move to the next index with current element included
+//     printSubsequenceSumK(i+1,arr,ds,sum1,sum);
+//     // BACKTRACKING: Undo the addition of the current element from sum
+//     sum-=arr[i];
+//     // Remove the last selected element from the subsequence
+//     ds.pop_back();
+//      // NOT TAKE: Skip the current element and move to the next index
+//     printSubsequenceSumK(i+1,arr,ds,sum1,sum);
+    
+    
+// }
+// int main(){
+//     vector<int>arr={1,2,1};
+//      vector<int>ds;
+//      int sum1=2;
+//      printSubsequenceSumK(0,arr,ds,sum1,0);
+// }
+
+//time:o(n*2^n);
+// //space:o(n)
