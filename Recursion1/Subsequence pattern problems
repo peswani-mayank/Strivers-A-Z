@@ -39,6 +39,7 @@
 // //time:o(n*2^n);
 // //space:o(n)
 
+
 //2. printing subsequences whose sum is k
 // #include<bits/stdc++.h>
 // using namespace std;
